@@ -30,7 +30,7 @@
   <a href="https://github.com/Edge-Computing-LLM/edge-cli/actions/workflows/validate.yaml"><img alt="edge-cli CI" src="https://github.com/Edge-Computing-LLM/edge-cli/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
   <a href="https://github.com/Edge-Computing-LLM/k3s-nvidia-edge/actions/workflows/validate.yaml"><img alt="k3s-nvidia-edge CI" src="https://github.com/Edge-Computing-LLM/k3s-nvidia-edge/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
   <a href="https://github.com/Edge-Computing-LLM/llm-observability-stack/actions/workflows/helm-validate.yaml"><img alt="llm-observability-stack CI" src="https://github.com/Edge-Computing-LLM/llm-observability-stack/actions/workflows/helm-validate.yaml/badge.svg?branch=main"></a>
-  <a href="https://github.com/Edge-Computing-LLM/qwen-gguf-observability/actions/workflows/validate.yaml"><img alt="qwen-gguf-observability CI" src="https://github.com/Edge-Computing-LLM/qwen-gguf-observability/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Edge-Computing-LLM/gguf-observability/actions/workflows/validate.yaml"><img alt="gguf-observability CI" src="https://github.com/Edge-Computing-LLM/gguf-observability/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
   <a href="https://github.com/Edge-Computing-LLM/edge-llm-tests/actions/workflows/validate.yaml"><img alt="edge-llm-tests CI" src="https://github.com/Edge-Computing-LLM/edge-llm-tests/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
 </p>
 
@@ -49,7 +49,7 @@ flowchart LR
   CLI --> L2[llm-observability-stack<br/>Layer 2]
   L1 --> K[(Ubuntu + k3s<br/>NVIDIA runtime)]
   L2 --> A[(Ollama + WebUI<br/>telemetry + dashboards)]
-  K --> Q[qwen-gguf-observability<br/>runtime evidence]
+  K --> Q[gguf-observability<br/>multi-model runtime evidence]
   A --> Q
   CLI --> T[edge-llm-tests<br/>validation evidence]
   L1 --> T
@@ -62,7 +62,7 @@ flowchart LR
 | 🧭 [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli) | Unified install, validation, status, logs, and safe uninstall workflows | Platform operators |
 | ⚙️ [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge) | Ubuntu, k3s, containerd NVIDIA runtime, GPU Operator, device plugin, and DCGM substrate | Infrastructure contributors |
 | 📈 [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack) | Ollama/GGUF, Open WebUI, OpenTelemetry, Prometheus, Grafana, alerts, benchmarks, and Helm profiles | LLMOps and observability contributors |
-| 🔎 [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability) | Dependency-free, read-only Qwen runtime contracts and privacy-safe evidence | Runtime verification |
+| 🔎 [`gguf-observability`](https://github.com/Edge-Computing-LLM/gguf-observability) | Dependency-free, read-only contracts and privacy-safe evidence for Qwen, Gemma, Llama, and future GGUF models | Runtime verification |
 | 🧪 [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) | Cross-repository Go/Git/Helm tests plus sanitized Ubuntu, k3s, NVIDIA, and inference results | Quality and reproducibility |
 
 ## Explore by goal
@@ -72,7 +72,7 @@ flowchart LR
 | Install or operate the complete platform | [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli#readme) | One control plane orders infrastructure and observability workflows. |
 | Prepare Ubuntu, k3s, and an NVIDIA GPU | [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge#readme) | Layer 1 owns host and Kubernetes accelerator readiness. |
 | Deploy local inference and telemetry | [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack#readme) | Layer 2 owns Ollama, WebUI, OpenTelemetry, metrics, dashboards, and profiles. |
-| Verify the deployed Qwen contract | [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability#readme) | Read-only checks capture privacy-safe runtime evidence. |
+| Verify a deployed GGUF model contract | [`gguf-observability`](https://github.com/Edge-Computing-LLM/gguf-observability#readme) | Model-selectable, read-only checks capture privacy-safe runtime evidence. |
 | Reproduce cross-project quality checks | [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests#readme) | One Go harness records source, chart, cluster, GPU, and smoke-test results. |
 
 ## What makes this stack different
@@ -92,15 +92,16 @@ flowchart LR
 ## Reference edge path
 
 The project family is exercised on Ubuntu 24.04 with k3s and an NVIDIA GeForce
-940M, including a Qwen 1.8B Chat Q4_K_M GGUF profile. This proves that useful
-private inference and observability can fit into a 1 GiB VRAM envelope; it is a
-constrained-edge reference, not a claim of fleet-scale production capacity.
+940M using low-memory Qwen 1.8B, Gemma 3 1B, and Llama 3.2 1B profiles. Models
+run sequentially with partial CUDA layer offload, system-RAM fallback, and a
+900 MiB observed VRAM ceiling. This is a constrained-edge reference, not a
+claim of fleet-scale production capacity.
 
 ```text
 Ubuntu host
 └── k3s + containerd
     ├── NVIDIA runtime + GPU resource
-    ├── Ollama + Qwen GGUF
+    ├── Ollama + selectable Qwen, Gemma, or Llama GGUF model
     ├── Open WebUI
     └── OpenTelemetry → Prometheus → Grafana
 ```
@@ -108,7 +109,7 @@ Ubuntu host
 Point-in-time claims belong in versioned evidence, not marketing copy. Browse
 [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) for the
 cross-project matrix and
-[`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability)
+[`gguf-observability`](https://github.com/Edge-Computing-LLM/gguf-observability)
 for the model-runtime contract.
 
 ## Get started
