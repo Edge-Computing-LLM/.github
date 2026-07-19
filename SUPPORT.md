@@ -5,7 +5,7 @@ Use the repository that owns the affected layer:
 - control-plane commands and ordering: [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli/issues);
 - Ubuntu, k3s, or NVIDIA infrastructure: [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge/issues);
 - Ollama, WebUI, Helm, or telemetry: [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack/issues);
-- Qwen runtime evidence: [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability/issues);
+- GGUF model runtime evidence: [`gguf-observability`](https://github.com/Edge-Computing-LLM/gguf-observability/issues);
 - test harness or report format: [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests/issues).
 
 Before opening an issue, search existing issues and read the repository's

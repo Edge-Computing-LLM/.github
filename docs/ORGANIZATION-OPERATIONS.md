@@ -28,7 +28,7 @@ table whenever the organization positioning changes.
 | Field | Current value | Rationale |
 |---|---|---|
 | Display name | Edge Computing LLM | Human-readable form of the organization name. |
-| Description | Go-first private LLM infrastructure and observability for Ubuntu, k3s, NVIDIA GPUs, and constrained edge systems | Matches the repository portfolio and deployed target platform. |
+| Description | Go-first private multi-model LLM infrastructure and observability for Ubuntu, k3s, NVIDIA GPUs, and constrained edge systems | Matches the repository portfolio and deployed target platform. |
 | URL | `https://github.com/Edge-Computing-LLM/.github#readme` | Sends visitors to the maintained organization overview until a dedicated organization website exists. |
 | Location | Lahore, Pakistan | Matches the organization owner's published GitHub location. |
 | X / Twitter | `https://twitter.com/waqasm86` | Matches the organization owner's published GitHub social handle. |

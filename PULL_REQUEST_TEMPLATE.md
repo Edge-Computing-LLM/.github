@@ -4,7 +4,7 @@
 
 ## Owning layer
 
-<!-- edge-cli, k3s-nvidia-edge, llm-observability-stack, qwen-gguf-observability, edge-llm-tests, or organization profile -->
+<!-- edge-cli, k3s-nvidia-edge, llm-observability-stack, gguf-observability, edge-llm-tests, or organization profile -->
 
 ## Validation
 

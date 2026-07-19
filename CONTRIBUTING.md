@@ -8,7 +8,7 @@ safe. Start by choosing the repository that owns the change.
 | Unified install, status, validation, logs, or orchestration | [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli) |
 | Ubuntu, k3s, NVIDIA runtime, GPU Operator, device plugin, or DCGM substrate | [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge) |
 | Ollama, GGUF, WebUI, OpenTelemetry, Prometheus, Grafana, Helm profiles, or benchmarks | [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack) |
-| Read-only Qwen runtime contract or evidence schema | [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability) |
+| Read-only GGUF model runtime contract or evidence schema | [`gguf-observability`](https://github.com/Edge-Computing-LLM/gguf-observability) |
 | Cross-repository validation and sanitized test reports | [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) |
 | Organization profile or shared community metadata | [`.github`](https://github.com/Edge-Computing-LLM/.github) |
 

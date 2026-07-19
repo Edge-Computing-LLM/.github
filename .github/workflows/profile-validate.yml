@@ -34,7 +34,7 @@ jobs:
             https://github.com/Edge-Computing-LLM/edge-cli \
             https://github.com/Edge-Computing-LLM/k3s-nvidia-edge \
             https://github.com/Edge-Computing-LLM/llm-observability-stack \
-            https://github.com/Edge-Computing-LLM/qwen-gguf-observability \
+            https://github.com/Edge-Computing-LLM/gguf-observability \
             https://github.com/Edge-Computing-LLM/edge-llm-tests; do
             curl --fail --location --silent --show-error --output /dev/null "$url"
           done
