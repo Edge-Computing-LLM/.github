@@ -16,6 +16,24 @@
   <a href="https://github.com/Edge-Computing-LLM/edge-llm-tests"><img alt="Validation" src="https://img.shields.io/badge/validation-sanitized%20evidence-20C997?style=flat-square"></a>
 </p>
 
+<p align="center">
+  <a href="#one-platform-clear-ownership">Architecture</a> ·
+  <a href="#explore-by-goal">Projects</a> ·
+  <a href="#reference-edge-path">Reference platform</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="https://github.com/Edge-Computing-LLM/.github/blob/main/CONTRIBUTING.md">Contribute</a> ·
+  <a href="https://github.com/Edge-Computing-LLM/.github/blob/main/SECURITY.md">Security</a> ·
+  <a href="https://github.com/Edge-Computing-LLM/.github/blob/main/SUPPORT.md">Support</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Edge-Computing-LLM/edge-cli/actions/workflows/validate.yaml"><img alt="edge-cli CI" src="https://github.com/Edge-Computing-LLM/edge-cli/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Edge-Computing-LLM/k3s-nvidia-edge/actions/workflows/validate.yaml"><img alt="k3s-nvidia-edge CI" src="https://github.com/Edge-Computing-LLM/k3s-nvidia-edge/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Edge-Computing-LLM/llm-observability-stack/actions/workflows/helm-validate.yaml"><img alt="llm-observability-stack CI" src="https://github.com/Edge-Computing-LLM/llm-observability-stack/actions/workflows/helm-validate.yaml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Edge-Computing-LLM/qwen-gguf-observability/actions/workflows/validate.yaml"><img alt="qwen-gguf-observability CI" src="https://github.com/Edge-Computing-LLM/qwen-gguf-observability/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Edge-Computing-LLM/edge-llm-tests/actions/workflows/validate.yaml"><img alt="edge-llm-tests CI" src="https://github.com/Edge-Computing-LLM/edge-llm-tests/actions/workflows/validate.yaml/badge.svg?branch=main"></a>
+</p>
+
 We build an open, Go-first platform for running and observing private language
 models on resource-constrained Linux edge systems. The current reference path
 combines Ubuntu, single-node k3s, NVIDIA GPU acceleration, Ollama/GGUF models,
@@ -46,6 +64,16 @@ flowchart LR
 | 📈 [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack) | Ollama/GGUF, Open WebUI, OpenTelemetry, Prometheus, Grafana, alerts, benchmarks, and Helm profiles | LLMOps and observability contributors |
 | 🔎 [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability) | Dependency-free, read-only Qwen runtime contracts and privacy-safe evidence | Runtime verification |
 | 🧪 [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) | Cross-repository Go/Git/Helm tests plus sanitized Ubuntu, k3s, NVIDIA, and inference results | Quality and reproducibility |
+
+## Explore by goal
+
+| I want to… | Use | Why |
+|---|---|---|
+| Install or operate the complete platform | [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli#readme) | One control plane orders infrastructure and observability workflows. |
+| Prepare Ubuntu, k3s, and an NVIDIA GPU | [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge#readme) | Layer 1 owns host and Kubernetes accelerator readiness. |
+| Deploy local inference and telemetry | [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack#readme) | Layer 2 owns Ollama, WebUI, OpenTelemetry, metrics, dashboards, and profiles. |
+| Verify the deployed Qwen contract | [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability#readme) | Read-only checks capture privacy-safe runtime evidence. |
+| Reproduce cross-project quality checks | [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests#readme) | One Go harness records source, chart, cluster, GPU, and smoke-test results. |
 
 ## What makes this stack different
 
@@ -109,6 +137,17 @@ then follow the Layer 1 and Layer 2 links above.
 3. Make accelerator selection explicit and CPU fallback honest.
 4. Publish reproducible, sanitized evidence with clear timestamps and limits.
 5. Never commit credentials, model weights, private prompts, or responses.
+
+## Contribute and get help
+
+Every repository has an explicit ownership boundary and repository-specific
+validation commands. Start with the shared
+[`CONTRIBUTING.md`](https://github.com/Edge-Computing-LLM/.github/blob/main/CONTRIBUTING.md),
+use the structured issue and pull-request templates, and follow the
+[`Code of Conduct`](https://github.com/Edge-Computing-LLM/.github/blob/main/CODE_OF_CONDUCT.md).
+Operational questions belong in the repository that owns the affected layer;
+security-sensitive reports must follow the private guidance in
+[`SECURITY.md`](https://github.com/Edge-Computing-LLM/.github/blob/main/SECURITY.md).
 
 <p align="center">
   <strong>Build small. Observe deeply. Keep the model close to the data.</strong>

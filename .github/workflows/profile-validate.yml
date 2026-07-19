@@ -1,0 +1,51 @@
+name: profile-validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate profile and community files
+        run: |
+          git diff --check
+          jq empty workflow-templates/edge-go-validation.properties.json
+          test -s profile/README.md
+          test -s CODE_OF_CONDUCT.md
+          test -s CONTRIBUTING.md
+          test -s GOVERNANCE.md
+          test -s SECURITY.md
+          test -s SUPPORT.md
+          test -s PULL_REQUEST_TEMPLATE.md
+          test -s .github/ISSUE_TEMPLATE/bug_report.yml
+          test -s .github/ISSUE_TEMPLATE/feature_request.yml
+          test -s assets/edge-llm-hero.png
+      - name: Verify public project links
+        run: |
+          for url in \
+            https://github.com/Edge-Computing-LLM/edge-cli \
+            https://github.com/Edge-Computing-LLM/k3s-nvidia-edge \
+            https://github.com/Edge-Computing-LLM/llm-observability-stack \
+            https://github.com/Edge-Computing-LLM/qwen-gguf-observability \
+            https://github.com/Edge-Computing-LLM/edge-llm-tests; do
+            curl --fail --location --silent --show-error --output /dev/null "$url"
+          done
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.26.x
+          cache: false
+      - name: Scan Git history with Gitleaks
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --no-banner --redact .

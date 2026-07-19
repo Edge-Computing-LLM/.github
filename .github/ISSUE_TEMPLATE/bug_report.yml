@@ -1,0 +1,44 @@
+name: Bug report
+description: Report reproducible incorrect behavior in an Edge-Computing-LLM project
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Affected project
+      options:
+        - edge-cli
+        - k3s-nvidia-edge
+        - llm-observability-stack
+        - qwen-gguf-observability
+        - edge-llm-tests
+        - Organization profile or shared metadata
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Describe the observed and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include versions and the smallest command sequence that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Sanitized validation evidence
+      description: Paste concise output with credentials, addresses, prompts, responses, and private data removed.
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I confirm this report contains no credentials, Kubernetes Secret data, kubeconfig, private prompts, model responses, or model weights.
+          required: true

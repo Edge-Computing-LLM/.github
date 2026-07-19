@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a scoped improvement to an Edge-Computing-LLM project
+title: "[Feature]: "
+body:
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Owning project
+      options:
+        - edge-cli
+        - k3s-nvidia-edge
+        - llm-observability-stack
+        - qwen-gguf-observability
+        - edge-llm-tests
+        - Organization profile or shared metadata
+        - Unsure or cross-layer
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Explain the operator or contributor need without prescribing an implementation first.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the behavior, ownership boundary, and acceptance criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and operational impact
+      description: Note alternatives, compatibility, security, resource, or migration considerations.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I searched existing issues and pull requests for overlapping work.
+          required: true
+        - label: I have not included credentials, private runtime data, prompts, responses, or model weights.
+          required: true

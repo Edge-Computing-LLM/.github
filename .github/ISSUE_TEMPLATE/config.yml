@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and repository routing
+    url: https://github.com/Edge-Computing-LLM/.github/blob/main/SUPPORT.md
+    about: Choose the repository that owns the affected platform layer before opening an issue.
+  - name: Security policy
+    url: https://github.com/Edge-Computing-LLM/.github/blob/main/SECURITY.md
+    about: Do not disclose vulnerabilities or sensitive runtime data in a public issue.

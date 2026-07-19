@@ -1,0 +1,7 @@
+{
+  "name": "Edge Go validation",
+  "description": "Run Go unit, race, vet, build, and Git-history secret checks.",
+  "iconName": "octicon beaker",
+  "categories": ["Go"],
+  "filePatterns": ["^go\\.mod$"]
+}
