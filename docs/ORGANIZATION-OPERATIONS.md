@@ -19,12 +19,35 @@ profile sections, and they are not rendered for ordinary public visitors.
 | Run continuous integration | Every product repository has an active GitHub Actions validation workflow; the organization also publishes a reusable Go workflow template. |
 | Community | Shared conduct, contribution, governance, security, support, issue, and pull-request files are published from this repository. |
 
+## Public profile settings
+
+The organization settings at **Settings → General → Profile** are configured as
+follows. Keep these values synchronized with the public profile and update this
+table whenever the organization positioning changes.
+
+| Field | Current value | Rationale |
+|---|---|---|
+| Display name | Edge Computing LLM | Human-readable form of the organization name. |
+| Description | Go-first private LLM infrastructure and observability for Ubuntu, k3s, NVIDIA GPUs, and constrained edge systems | Matches the repository portfolio and deployed target platform. |
+| URL | `https://github.com/Edge-Computing-LLM/.github#readme` | Sends visitors to the maintained organization overview until a dedicated organization website exists. |
+| Location | Lahore, Pakistan | Matches the organization owner's published GitHub location. |
+| X / Twitter | `https://twitter.com/waqasm86` | Matches the organization owner's published GitHub social handle. |
+| Profile picture | `assets/edge-llm-avatar-v2.png` | Original, project-specific, circular-crop-safe mark below GitHub's 1 MB upload limit. |
+| Public email | Not published | No project-specific public contact address has been provided. Use repository issues and the security policy's private reporting path instead. |
+| Company | Not set | The repositories do not establish a separate company identity. |
+
+The avatar's hexagonal boundary represents an edge compute node. Its connected
+nodes represent distributed inference and telemetry, while the teal and green
+palette echoes infrastructure health and GPU-accelerated workloads without
+copying third-party product marks.
+
 ## Settings that require owner identity or policy
 
-An avatar, verified domain, public contact email, geographic location, public
-organization members, teams, assignees, and branch-protection requirements
-cannot be inferred safely from source code. Configure them only with real owner
-information and an agreed collaboration policy.
+Verified domains, a public contact email, public organization members, teams,
+assignees, and branch-protection requirements cannot be inferred safely from
+source code. Configure them only with real owner information and an agreed
+collaboration policy. The current avatar and location were explicitly set from
+the project brief and the owner's already-published GitHub profile.
 
 The organization website field points to this profile repository until a
 separate project website or verified domain exists.

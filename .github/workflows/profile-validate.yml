@@ -26,6 +26,8 @@ jobs:
           test -s .github/ISSUE_TEMPLATE/bug_report.yml
           test -s .github/ISSUE_TEMPLATE/feature_request.yml
           test -s assets/edge-llm-hero.png
+          test -s assets/edge-llm-avatar-v2.png
+          test "$(wc -c < assets/edge-llm-avatar-v2.png)" -lt 1048576
       - name: Verify public project links
         run: |
           for url in \
