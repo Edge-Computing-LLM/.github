@@ -1,0 +1,115 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Edge-Computing-LLM/.github/main/assets/edge-llm-hero.png" alt="Linux edge host connected to k3s, a GPU accelerator, a local language model, and observability dashboards" width="100%">
+</p>
+
+<h1 align="center">Edge Computing LLM</h1>
+
+<p align="center">
+  <strong>Private local inference. Kubernetes-native operations. Evidence-driven observability.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Edge-Computing-LLM/edge-cli"><img alt="Go" src="https://img.shields.io/badge/Go-first-00ADD8?style=flat-square&logo=go&logoColor=white"></a>
+  <a href="https://github.com/Edge-Computing-LLM/k3s-nvidia-edge"><img alt="k3s" src="https://img.shields.io/badge/k3s-edge%20Kubernetes-FFC61C?style=flat-square&logo=k3s&logoColor=111827"></a>
+  <a href="https://github.com/Edge-Computing-LLM/llm-observability-stack"><img alt="Helm" src="https://img.shields.io/badge/Helm-packaged-0F1689?style=flat-square&logo=helm&logoColor=white"></a>
+  <a href="https://github.com/Edge-Computing-LLM/llm-observability-stack"><img alt="OpenTelemetry" src="https://img.shields.io/badge/OpenTelemetry-instrumented-425CC7?style=flat-square&logo=opentelemetry&logoColor=white"></a>
+  <a href="https://github.com/Edge-Computing-LLM/edge-llm-tests"><img alt="Validation" src="https://img.shields.io/badge/validation-sanitized%20evidence-20C997?style=flat-square"></a>
+</p>
+
+We build an open, Go-first platform for running and observing private language
+models on resource-constrained Linux edge systems. The current reference path
+combines Ubuntu, single-node k3s, NVIDIA GPU acceleration, Ollama/GGUF models,
+Open WebUI, OpenTelemetry, Prometheus, and Grafana—without treating a laptop or
+small server like an unlimited cloud cluster.
+
+## One platform, clear ownership
+
+```mermaid
+flowchart LR
+  O[Operator] --> CLI[edge-cli<br/>control plane]
+  CLI --> L1[k3s-nvidia-edge<br/>Layer 1]
+  CLI --> L2[llm-observability-stack<br/>Layer 2]
+  L1 --> K[(Ubuntu + k3s<br/>NVIDIA runtime)]
+  L2 --> A[(Ollama + WebUI<br/>telemetry + dashboards)]
+  K --> Q[qwen-gguf-observability<br/>runtime evidence]
+  A --> Q
+  CLI --> T[edge-llm-tests<br/>validation evidence]
+  L1 --> T
+  L2 --> T
+  Q --> T
+```
+
+| Project | Responsibility | Start here |
+|---|---|---|
+| 🧭 [`edge-cli`](https://github.com/Edge-Computing-LLM/edge-cli) | Unified install, validation, status, logs, and safe uninstall workflows | Platform operators |
+| ⚙️ [`k3s-nvidia-edge`](https://github.com/Edge-Computing-LLM/k3s-nvidia-edge) | Ubuntu, k3s, containerd NVIDIA runtime, GPU Operator, device plugin, and DCGM substrate | Infrastructure contributors |
+| 📈 [`llm-observability-stack`](https://github.com/Edge-Computing-LLM/llm-observability-stack) | Ollama/GGUF, Open WebUI, OpenTelemetry, Prometheus, Grafana, alerts, benchmarks, and Helm profiles | LLMOps and observability contributors |
+| 🔎 [`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability) | Dependency-free, read-only Qwen runtime contracts and privacy-safe evidence | Runtime verification |
+| 🧪 [`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) | Cross-repository Go/Git/Helm tests plus sanitized Ubuntu, k3s, NVIDIA, and inference results | Quality and reproducibility |
+
+## What makes this stack different
+
+- **Edge-sized by design.** CPU fallback and low-memory NVIDIA profiles make
+  constrained hardware a first-class target.
+- **One owner per layer.** Infrastructure, workloads, runtime evidence, and
+  presentation have explicit repository boundaries.
+- **Observable end to end.** GPU, Kubernetes, request, model, and service-path
+  signals meet in the same operational story.
+- **Privacy is structural.** Local inference stays local; published test
+  evidence excludes credentials, Secrets, kubeconfig content, prompts,
+  responses, logs, and model weights.
+- **Failures remain evidence.** Validation records unhealthy live state instead
+  of silently changing a host or cluster to make a test green.
+
+## Reference edge path
+
+The project family is exercised on Ubuntu 24.04 with k3s and an NVIDIA GeForce
+940M, including a Qwen 1.8B Chat Q4_K_M GGUF profile. This proves that useful
+private inference and observability can fit into a 1 GiB VRAM envelope; it is a
+constrained-edge reference, not a claim of fleet-scale production capacity.
+
+```text
+Ubuntu host
+└── k3s + containerd
+    ├── NVIDIA runtime + GPU resource
+    ├── Ollama + Qwen GGUF
+    ├── Open WebUI
+    └── OpenTelemetry → Prometheus → Grafana
+```
+
+Point-in-time claims belong in versioned evidence, not marketing copy. Browse
+[`edge-llm-tests`](https://github.com/Edge-Computing-LLM/edge-llm-tests) for the
+cross-project matrix and
+[`qwen-gguf-observability`](https://github.com/Edge-Computing-LLM/qwen-gguf-observability)
+for the model-runtime contract.
+
+## Get started
+
+Use the unified control plane for new deployments:
+
+```bash
+git clone https://github.com/Edge-Computing-LLM/edge-cli.git
+cd edge-cli
+go build -o edge ./cmd/edge
+./edge doctor
+./edge install all --accelerator auto --yes
+./edge validate infra
+./edge validate observability
+```
+
+Review the command output and repository documentation before allowing host or
+cluster changes. For a source-only introduction, begin with the
+[`edge-cli` README](https://github.com/Edge-Computing-LLM/edge-cli#readme) and
+then follow the Layer 1 and Layer 2 links above.
+
+## Engineering principles
+
+1. Prefer dependency-light Go control and diagnostic tooling.
+2. Keep deployment ownership in Helm and Kubernetes-native APIs.
+3. Make accelerator selection explicit and CPU fallback honest.
+4. Publish reproducible, sanitized evidence with clear timestamps and limits.
+5. Never commit credentials, model weights, private prompts, or responses.
+
+<p align="center">
+  <strong>Build small. Observe deeply. Keep the model close to the data.</strong>
+</p>
